@@ -4,15 +4,19 @@
 **Layer:** L1 — Intent and Specification  
 **Status:** Draft for Review  
 **Date:** 10 December 2026  
-**Related:** [FACTORY-CHARTER.md](FACTORY-CHARTER.md)
+**Related:** [FACTORY-CHARTER.md](FACTORY-CHARTER.md) | [ADR-001.md](docs/adr/ADR-001.md)
 
 ## 1. Design Question
 
 How does a product-related request become clear, actionable input that our factory can plan, build, verify and deliver?
 
-The factory needs a structured way to understand user problems, define expected product behaviour and convert requests into small changes that can be implemented and tested without guessing.
+The Personalised Product Intelligence Factory needs a structured way to understand user problems, identify the intended users, define expected product behaviour and convert requests into small changes that can be implemented and tested without guessing.
+
+The intake process should ensure that every accepted request has sufficient information to create a clear specification and measurable acceptance criteria.
 
 ## 2. Three Answers at Three Scales
+
+Different reference systems handle intent differently depending on the scale and complexity of the factory.
 
 | Reference System | How it handles intent | Why this approach fits its scale |
 |---|---|---|
@@ -20,76 +24,160 @@ The factory needs a structured way to understand user problems, define expected 
 | **MCD — A Fleet** | Projects maintain proposed work in `GOALS.md`. A clarity scorer identifies vague requests before agents work on them. Existing SpecClaw state can also be used as backlog information. | A fleet operator cannot manually review every request, so automated clarity checks help manage work across multiple projects. |
 | **Agent Nexus — A Platform** | Intent is represented using a schema-validated, versioned agent DSL. It can enter through direct submission or a guided AI builder and is stored as a Draft in the Registry. | Multiple tenants and services need a structured and validated representation of intent that can be consumed consistently. |
 
-**Reference note:** These descriptions follow the Week 01 Reference Systems learning material. The detailed implementation paths and source documents should be checked against the original reference repositories and documentation before making implementation-level claims.
+**Reference scope:** These descriptions follow the Week 01 Reference Systems learning material, particularly the sections covering the three systems at a glance and L1: Intent and Specification. Exact implementation paths and detailed source references should be validated against the supplied Reference Systems guide and original repositories before making implementation-level claims.
+
+### 2.1 Comparison
+
+The three systems demonstrate different approaches to accepting and managing intent:
+
+- **SpecClaw:** Focuses on structured changes within an individual repository.
+- **MCD:** Focuses on managing work across multiple projects using clarity checks and backlog information.
+- **Agent Nexus:** Focuses on standardising intent across a platform through a validated and versioned representation.
+
+The main difference is the scale at which each system operates and how much structure or automation is needed to manage incoming requests.
 
 ## 3. Our Intake Decision
 
 **Selected intake channel: GitHub Issues**
 
-GitHub Issues will be the main entry point for requests to the Personalised Product Intelligence Factory.
+GitHub Issues will be the main internal entry point for change requests to the Personalised Product Intelligence Factory.
 
-Each request should contain:
+Each request should contain the following minimum information:
 
-- Problem or opportunity.
-- Intended user.
-- Expected behaviour.
-- Acceptance criteria.
-- Relevant constraints.
+1. **Problem or opportunity:** What problem needs to be solved?
+2. **Intended user:** Who will benefit from the change?
+3. **Expected behaviour:** What should the product do?
+4. **Acceptance criteria:** How will we determine that the change works correctly?
+5. **Relevant constraints:** Are there technical, privacy, safety or business limitations?
 
-The Factory Owner reviews incoming requests and checks whether enough information is available.
+The Factory Owner reviews incoming requests and determines whether sufficient information is available.
 
-Requests that need clarification are returned for additional information. Ready requests can proceed to the SpecClaw proposal stage.
+Requests that are unclear or incomplete will be returned for clarification. Only requests that meet the minimum information requirements will proceed to the SpecClaw proposal stage.
 
-### Request Flow
+### 3.1 Request Flow
 
-1. A user or stakeholder submits a GitHub Issue.
+1. A user or stakeholder submits a change request through GitHub Issues.
 2. The Factory Owner reviews and categorises the request.
-3. Missing information is requested where necessary.
-4. An accepted request is prepared for SpecClaw.
+3. Missing or unclear information is identified and clarification is requested.
+4. An accepted request is prepared for the SpecClaw proposal stage.
 5. The request moves through specification, planning, implementation and verification.
-6. A human reviewer approves the final Pull Request.
+6. Verification evidence is included in the Pull Request.
+7. An authorised human reviewer reviews and approves the final Pull Request before merging.
 
 ## 4. Why GitHub Issues?
 
-GitHub Issues provides a simple way to record, organise and track requests within the same repository used for development.
+GitHub Issues was selected because it provides a simple and traceable way to record, organise and manage change requests within the same repository used for development.
 
-It also provides traceability between the original request, implementation work and the final Pull Request.
+It also supports traceability between the original request, implementation work and the final Pull Request.
 
-### Alternatives Considered
+Keeping requests and development artefacts together makes it easier to understand why a change was introduced and how it was verified.
+
+### 4.1 Alternatives Considered for Intake
 
 | Alternative | Advantage | Limitation |
 |---|---|---|
-| Email | Easy for non-technical users | Difficult to maintain structured request tracking |
-| Microsoft Forms | Structured information collection | Requires an additional integration or manual transfer |
-| Direct chat messages | Convenient for quick communication | Requests can become difficult to track and audit |
-| GitHub Issues | Connected to repository and Pull Requests | Some users may need help using GitHub |
+| Email | Easy for non-technical users to communicate requests. | Difficult to maintain structured request tracking and traceability. |
+| Microsoft Forms | Allows structured information collection. | Requires additional integration or manual transfer into the development workflow. |
+| Direct chat messages | Convenient for quick communication. | Requests can become difficult to track, prioritise and audit. |
+| GitHub Issues | Connected to the repository, development work and Pull Requests. | Some non-technical users may need assistance using GitHub. |
 
-GitHub Issues was selected because it keeps requests and development evidence connected in one place.
+**Decision:** GitHub Issues is the most suitable starting point because the factory is initially operating through a single repository and needs a transparent, traceable intake process.
 
-## 5. Closest Reference System
+The limitation for non-technical users will be managed by allowing the Factory Owner to record requests on behalf of stakeholders when necessary. App consumers will not need GitHub accounts to use the product.
 
-Our intake approach is closest to **SpecClaw**.
+## 5. Product Line Decision and Trade-offs
 
-Like SpecClaw, our factory uses a structured repository-based workflow where requests become documented changes with clear specifications, tasks and verification evidence.
+The factory considered three possible product-line directions.
 
-Human approval remains important because automated checks cannot independently decide whether a product-related feature is appropriate, understandable and safe for its intended users.
+| Product Line Option | Advantages | Limitations |
+|---|---|---|
+| Food Intelligence only | Narrower initial scope and a clear focus on nutrition and food ingredients. | Does not support consumers who need personal care ingredient information. |
+| Personal Care Intelligence only | Focuses on ingredients, skin compatibility and personal care products. | Excludes food-related product information and dietary concerns. |
+| Food and Personal Care Intelligence | Supports two related consumer needs through one product intelligence approach. | Broader scope creates additional complexity in ingredient analysis, personalisation and validation. |
 
-## 6. Human Approval
+**Selected Product Line: Food and Personal Care Intelligence**
 
-The Factory Owner reviews specifications before implementation.
+The factory will support both food and personal care product information. These categories share a common objective: helping consumers understand products before purchasing or using them.
 
-Changes involving nutrition guidance, ingredient risk interpretation, personal health information or product safety claims require appropriate human review.
+The decision allows the factory to establish a reusable foundation for product identification, ingredient information and personalised summaries.
 
-Pull Requests must also receive approval from an authorised reviewer before merging.
+However, the broader scope introduces additional complexity. Food nutrition analysis and personal care ingredient compatibility require different evaluation rules and appropriate review processes.
 
-## 7. Trade-offs and Limitations
+To manage this risk, the first factory increment will remain small and limited to Guest Mode entry and category selection. More advanced analysis features will be introduced through separately approved changes.
 
-GitHub Issues provides traceability and a simple starting point, but it may not be convenient for every consumer.
+## 6. Closest Reference System
 
-The initial factory will therefore use GitHub Issues as its internal development intake rather than requiring every app user to create a GitHub account.
+Our intake approach is closest to **SpecClaw — A Line**.
 
-Future intake integrations may be considered if request volume or operational needs justify them.
+Like SpecClaw, our factory uses a structured repository-based workflow where requests become documented changes with clear specifications, implementation tasks and verification evidence.
 
-## 8. Conclusion
+This approach is appropriate for the factory's current scale because it operates through one repository with a Factory Owner who can review each incoming request.
 
-The Personal
+We are not initially adopting the fleet-wide clarity-scoring approach of MCD or the platform-level validated agent DSL approach of Agent Nexus.
+
+Those approaches may become useful if the factory expands to multiple independent projects, teams or tenants. Introducing that complexity at the beginning would add unnecessary operational overhead.
+
+## 7. Human Approval and Responsibility
+
+Automated systems can help structure requests, generate specifications and verify technical requirements. However, they cannot independently take responsibility for decisions that require human judgement, professional expertise or an understanding of real user needs.
+
+The following human approval points are therefore required:
+
+**Specification Approval**
+- The Factory Owner reviews and approves the specification before implementation.
+- A human must confirm that the requested behaviour reflects the actual user need and business intent.
+
+**Product Safety Review**
+- Changes involving nutrition guidance, ingredient risk interpretation, personal health information or product safety claims require appropriate human review.
+- Nutrition-related claims may require review by a suitably qualified nutrition or healthcare professional.
+- Personal care ingredient and skin compatibility claims may require review by a person with relevant ingredient or product safety expertise.
+- Automated analysis cannot independently establish medical suitability or guarantee product safety.
+
+**Pull Request Approval**
+- The Factory Owner or an authorised reviewer must approve the final Pull Request.
+- Automated tests cannot independently determine whether a feature is appropriate, understandable and responsible for real users.
+
+## 8. Trade-offs and Limitations
+
+The selected intake approach provides several benefits:
+
+- Requests remain connected to the source repository.
+- Requirements and acceptance criteria are documented.
+- Implementation work can be traced back to the original request.
+- Pull Requests provide a clear record of implementation and review.
+- The process is simple enough for a single-repository factory.
+
+However, some limitations remain:
+
+- GitHub Issues may not be convenient for every consumer or non-technical stakeholder.
+- The Factory Owner must manually review and clarify requests.
+- Request quality depends on the completeness of the submitted information.
+- Supporting both Food and Personal Care categories increases the complexity of product analysis and validation.
+
+The initial factory will therefore use GitHub Issues as its internal development intake rather than requiring every application user to create a GitHub account.
+
+Future intake integrations or automated request-quality checks may be considered if request volume and operational needs justify them.
+
+## 9. Conclusion
+
+The Personalised Product Intelligence Factory will use GitHub Issues as its initial intake channel and follow a structured, repository-based workflow inspired by SpecClaw.
+
+The selected product line will cover Food and Personal Care Intelligence, with the first increment focused on Guest Mode entry and product category selection.
+
+This decision provides a practical starting point while keeping the factory's workflow understandable, traceable and verifiable.
+
+The factory will retain human approval at specification, product safety and Pull Request stages to ensure that automated implementation remains aligned with user needs and responsible product information.
+
+As the factory grows, its intake process and product scope can be reviewed and expanded based on actual evidence and operational requirements.
+
+## 10. References
+
+- Week 01 Learning Material: *What a Software Factory Is* — Module 3, “Three Answers at Three Scales”.
+- Week 01 Reference Systems Guide — “The Three Systems at a Glance”.
+- Week 01 Reference Systems Guide — “L1: Intent and Specification”.
+- Week 01 Challenge: *Charter Your Factory and Ship Through One* — Design Note deliverable and R1–R7 requirements.
+- SpecClaw reference materials — change lifecycle and structured change artefacts.
+- MCD reference materials — `GOALS.md` and clarity-scoring approach.
+- Agent Nexus reference materials — agent DSL and Registry Draft approach.
+
+**Note:** Exact page numbers, repository paths and implementation-level citations should be added after checking the original reference materials.
