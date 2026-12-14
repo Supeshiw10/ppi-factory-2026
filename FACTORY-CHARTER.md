@@ -96,18 +96,32 @@ The factory will use the following measures to evaluate delivery quality, verifi
 
 Week 1 baseline values will be recorded using actual execution results and evidence. Targets will be reviewed as the factory develops.
 
-## 6. First Factory Increment
+## 6. Staged Implementation Roadmap and First Factory Increment
 
-**First Change:** Create a basic Guest Mode entry and product category selection experience.
+The overall goal is an AI-powered product intelligence platform. It will be delivered in five stages through six changes rather than one large change, as recorded in ADR-001 §6. Each change stays within the 400-line Pull Request limit without a size waiver, so Stage 1 is delivered as two changes:
+
+| Stage | Change | Scope | Additional human gates |
+|---|---|---|---|
+| 1 | **001** | Guest Mode entry and Food and Personal Care category selection | Specification approval; review of draft notice wording before release |
+| 1 | **002** | Product image upload (photos processed on the device only) | Specification approval; review of draft privacy notice before release |
+| 2 | **003** | AI product identification and information extraction | Approval of the AI provider and its data-handling terms |
+| 3 | **004** | Results screen and extracted information validation | Review of user-facing results wording |
+| 4 | **005** | Food product analysis | Product Safety Review (§4.2) |
+| 5 | **006** | Personal Care product analysis | Product Safety Review (§4.2) |
+
+Each change follows the full intake, proposal, specification approval, verification and Pull Request approval process in this charter. Changes 003–006 are planned and are not approved until their own proposals are approved.
+
+**First Increment (Stage 1: changes 001 and 002):** Create the Guest Mode entry and product category selection experience (001), then the product image upload experience (002).
 
 The user should be able to:
 
-- Enter the application without registration.
-- Choose between Food and Personal Care categories.
+- Enter the application without registration (001).
+- Choose between Food and Personal Care categories (001).
+- Capture or upload product images, which are validated and prepared for identification on the device (002).
 
-This first increment will establish the foundation for future product scanning, ingredient analysis, personalised summaries and scan history.
+This first increment establishes the foundation for AI product identification, results, product analysis and, later, personalised summaries and scan history.
 
-The first increment will remain limited to the entry experience and category selection. Advanced scanning and personalised analysis will be introduced through later approved changes.
+The first increment does not identify or analyse products and makes no product, health or safety statements. Those capabilities are introduced through the later approved changes listed above.
 
 ## 7. Data and Privacy Principles
 
@@ -130,7 +144,7 @@ The first increment will remain limited to the entry experience and category sel
 - Review verification evidence and approve Pull Requests.
 - Maintain and update this Factory Charter when approved changes affect factory policies or direction.
 
-**Charter Status:** Version 1.0 – Initial Draft for Review.
+**Charter Status:** Version 1.1 – Draft for Review.
 
 **Review Frequency:** The charter will be reviewed when significant changes occur in the factory's product scope, intake process, quality standards or governance requirements.
 
@@ -139,4 +153,5 @@ The first increment will remain limited to the entry experience and category sel
 | Version | Date | Changes | Status |
 |---|---|---|---|
 | v1.0 | 10 December 2026 | Initial Factory Charter created, covering product scope, intake process, Definition of Done, human approval gates, success measures, first factory increment and data privacy principles. | Initial Draft |
+| v1.1 | 11 December 2026 | §6 replaced with the staged implementation roadmap for the AI-powered platform: five stages delivered through six changes (Stage 1: 001 Guest Mode and category selection, 002 product image upload; Stage 2: 003 AI identification and extraction; Stage 3: 004 results and extracted information validation; Stage 4: 005 Food analysis; Stage 5: 006 Personal Care analysis). The first increment now includes product image upload, split across two changes to respect the 400-line Pull Request limit. Aligned with ADR-001 §6 and DESIGN-NOTE §5. | Draft for Review |
 

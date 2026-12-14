@@ -1,9 +1,10 @@
 # Design Note — L1: Intent and Specification
 
-**Project:** Personalised Product Intelligence Factory (PPI Factory)  
-**Layer:** L1 — Intent and Specification  
-**Status:** Draft for Review  
-**Date:** 10 December 2026  
+**Project:** Personalised Product Intelligence Factory (PPI Factory)
+**Layer:** L1 — Intent and Specification
+**Status:** Draft for Review
+**Date:** 10 December 2026
+**Revised:** 11 December 2026. §5, §8 and §9 updated for the staged implementation plan (ADR-001 §6).
 **Related:** [FACTORY-CHARTER.md](FACTORY-CHARTER.md) | [ADR-001.md](docs/adr/ADR-001.md)
 
 ## 1. Design Question
@@ -103,7 +104,18 @@ The decision allows the factory to establish a reusable foundation for product i
 
 However, the broader scope introduces additional complexity. Food nutrition analysis and personal care ingredient compatibility require different evaluation rules and appropriate review processes.
 
-To manage this risk, the first factory increment will remain small and limited to Guest Mode entry and category selection. More advanced analysis features will be introduced through separately approved changes.
+To manage this risk, the AI-powered platform will be delivered in five stages through six smaller changes rather than one large change (ADR-001 §6). Each change stays within the 400-line Pull Request limit, so Stage 1 is delivered as two changes:
+
+| Stage | Change | Scope |
+|---|---|---|
+| 1 | 001 | Guest Mode entry and Food and Personal Care category selection |
+| 1 | 002 | Product image upload (photos processed on the device only) |
+| 2 | 003 | AI product identification and information extraction |
+| 3 | 004 | Results screen and extracted information validation |
+| 4 | 005 | Food product analysis |
+| 5 | 006 | Personal Care product analysis |
+
+The first factory increment (Stage 1: changes 001 and 002) is limited to the entry experience, category selection and preparing product images for identification on the device. It does not identify or analyse products. Each change goes through its own intake, proposal, specification approval and verification. Product Safety Review applies separately to the Food (005) and Personal Care (006) analysis changes.
 
 ## 6. Closest Reference System
 
@@ -153,6 +165,8 @@ However, some limitations remain:
 - The Factory Owner must manually review and clarify requests.
 - Request quality depends on the completeness of the submitted information.
 - Supporting both Food and Personal Care categories increases the complexity of product analysis and validation.
+- AI-based identification and extraction can misread product labels, so uncertain or unavailable information must be shown explicitly rather than guessed.
+- The staged plan means early changes deliver limited end-user value until identification, results and analysis are in place.
 
 The initial factory will therefore use GitHub Issues as its internal development intake rather than requiring every application user to create a GitHub account.
 
@@ -162,7 +176,7 @@ Future intake integrations or automated request-quality checks may be considered
 
 The Personalised Product Intelligence Factory will use GitHub Issues as its initial intake channel and follow a structured, repository-based workflow inspired by SpecClaw.
 
-The selected product line will cover Food and Personal Care Intelligence, with the first increment focused on Guest Mode entry and product category selection.
+The selected product line will cover Food and Personal Care Intelligence. The overall goal is an AI-powered product intelligence platform, delivered in five stages through six changes. The first increment (Stage 1, changes 001 and 002) covers Guest Mode entry, product category selection and product image upload. AI identification and extraction, results and validation, Food analysis and Personal Care analysis follow as separately approved changes.
 
 This decision provides a practical starting point while keeping the factory's workflow understandable, traceable and verifiable.
 
